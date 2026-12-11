@@ -496,10 +496,10 @@ class App
             'state' => sanitize_text_field($_POST['state_abbr']),
             'postcode' => sanitize_text_field($_POST['postal_code'])
         ];
-        if (!empty($updated_data['number']) && empty($order->get_meta('_shipping_number'))) {
+        if (!empty($updated_data['number']) && !$this->order_has_address_meta($order, 'number')) {
             $order->update_meta_data('_shipping_number', $updated_data['number']);
         }
-        if (!empty($updated_data['neighborhood']) && empty($order->get_meta('_shipping_neighborhood'))) {
+        if (!empty($updated_data['neighborhood']) && !$this->order_has_address_meta($order, 'neighborhood')) {
             $order->update_meta_data('_shipping_neighborhood', $updated_data['neighborhood']);
         }
 
@@ -513,6 +513,16 @@ class App
         $_SESSION['superfrete_correction'][$order_id] = $current_shipping;
 
         wp_send_json_success(['message' => 'Campos vazios preenchidos e endereço atualizado!', 'order_id' => $order_id]);
+    }
+
+    private function order_has_address_meta($order, $field)
+    {
+        foreach ($order->get_meta_data() as $meta) {
+            if (strpos(strtolower($meta->key), $field) !== false && !empty($meta->value)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private function can_update_order_address($order)

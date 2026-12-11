@@ -2,7 +2,7 @@
 /*
   Plugin Name: SuperFrete
   Description: Plugin that provides integration with the SuperFrete platform.
-  Version:     3.3.5
+  Version:     3.3.6
   Author:      Super Frete
   Author URI:  https://superfrete.com/
   Text Domain: superfrete

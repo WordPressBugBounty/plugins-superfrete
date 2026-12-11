@@ -4,7 +4,7 @@ Tags: WooCommerce, Shipping, Frete, Logística
 Requires at least: 5.6
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 3.3.5
+Stable tag: 3.3.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,6 +70,9 @@ Principais funcionalidades:
 Caso tenha dúvidas ou precise de suporte, entre em contato através do e-mail integracao@superfrete.com
 
 == Changelog ==
+
+= 3.3.6 =
+* **Correção:** O formulário de correção de endereço não altera mais número e bairro já informados no pedido.
 
 = 3.3.5 =
 * **Correção de Segurança:** Correções de segurança. Atualização recomendada para todas as lojas.
