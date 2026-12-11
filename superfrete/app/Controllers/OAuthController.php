@@ -21,7 +21,6 @@ class OAuthController
         
         // Also register AJAX handlers as backup
         add_action('wp_ajax_superfrete_oauth_proxy', [$this, 'ajax_oauth_proxy']);
-        add_action('wp_ajax_nopriv_superfrete_oauth_proxy', [$this, 'ajax_oauth_proxy']);
     }
     
     /**
@@ -33,7 +32,7 @@ class OAuthController
         register_rest_route('superfrete/v1', '/oauth/token', [
             'methods' => WP_REST_Server::READABLE,
             'callback' => [$this, 'proxy_oauth_token'],
-            'permission_callback' => '__return_true', // Temporarily allow all for debugging
+            'permission_callback' => [$this, 'can_manage_connection'],
             'args' => [
                 'session_id' => [
                     'required' => true,
@@ -54,6 +53,11 @@ class OAuthController
         // Check nonce for security
         if (!isset($_GET['nonce']) || !wp_verify_nonce($_GET['nonce'], 'wp_rest')) {
             wp_send_json_error('Invalid nonce');
+            return;
+        }
+
+        if (!$this->can_manage_connection()) {
+            wp_send_json_error('Forbidden', 403);
             return;
         }
 
@@ -192,5 +196,13 @@ class OAuthController
     public function check_admin_permissions()
     {
         return current_user_can('manage_options');
+    }
+
+    /**
+     * @return bool
+     */
+    public function can_manage_connection()
+    {
+        return current_user_can('manage_woocommerce');
     }
 } 

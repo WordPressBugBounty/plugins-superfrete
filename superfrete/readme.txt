@@ -4,7 +4,7 @@ Tags: WooCommerce, Shipping, Frete, Logística
 Requires at least: 5.6
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 3.3.4
+Stable tag: 3.3.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,6 +70,9 @@ Principais funcionalidades:
 Caso tenha dúvidas ou precise de suporte, entre em contato através do e-mail integracao@superfrete.com
 
 == Changelog ==
+
+= 3.3.5 =
+* **Correção de Segurança:** Correções de segurança. Atualização recomendada para todas as lojas.
 
 = 3.3.4 =
 * **Exibição de Limite de Etiquetas:** Card do pedido agora mostra "Etiquetas a postar" e "Limite disponível" do usuário SuperFrete

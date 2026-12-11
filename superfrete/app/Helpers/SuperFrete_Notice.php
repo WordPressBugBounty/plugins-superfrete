@@ -47,7 +47,9 @@ public static function display_errors() {
         if (!empty($missing_fields)) {
             echo '<form id="superfrete-form">';
             echo '<input type="hidden" id="order_id" name="order_id" value="' . esc_attr($order_id) . '" required>';
-            
+            $order = wc_get_order($order_id);
+            echo '<input type="hidden" name="order_key" value="' . esc_attr($order ? $order->get_order_key() : '') . '">';
+
             // Adiciona o campo oculto para o nonce
   echo '<input type="hidden" name="_ajax_nonce" value="' . esc_attr(wp_create_nonce('superfrete_update_address_nonce')) . '">';          
   $estados = [

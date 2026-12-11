@@ -476,8 +476,12 @@ class App
         $order_id = intval($_POST['order_id']);
         $order = wc_get_order($order_id);
 
-        if (!$order) {
-            wp_send_json_error(['message' => 'Pedido não encontrado.'], 404);
+        if (!$order || !$this->can_update_order_address($order)) {
+            wp_send_json_error(['message' => 'Pedido não encontrado.'], 403);
+        }
+
+        if (!empty($order->get_meta('_superfrete_id'))) {
+            wp_send_json_error(['message' => 'Este pedido já foi enviado para a SuperFrete.'], 409);
         }
 
         $current_shipping = $order->get_address('shipping');
@@ -492,10 +496,10 @@ class App
             'state' => sanitize_text_field($_POST['state_abbr']),
             'postcode' => sanitize_text_field($_POST['postal_code'])
         ];
-        if (!empty($updated_data['number'])) {
+        if (!empty($updated_data['number']) && empty($order->get_meta('_shipping_number'))) {
             $order->update_meta_data('_shipping_number', $updated_data['number']);
         }
-        if (!empty($updated_data['neighborhood'])) {
+        if (!empty($updated_data['neighborhood']) && empty($order->get_meta('_shipping_neighborhood'))) {
             $order->update_meta_data('_shipping_neighborhood', $updated_data['neighborhood']);
         }
 
@@ -509,6 +513,21 @@ class App
         $_SESSION['superfrete_correction'][$order_id] = $current_shipping;
 
         wp_send_json_success(['message' => 'Campos vazios preenchidos e endereço atualizado!', 'order_id' => $order_id]);
+    }
+
+    private function can_update_order_address($order)
+    {
+        if (current_user_can('edit_shop_orders')) {
+            return true;
+        }
+
+        $customer_id = (int) $order->get_customer_id();
+        if ($customer_id > 0 && $customer_id === get_current_user_id()) {
+            return true;
+        }
+
+        $order_key = isset($_POST['order_key']) ? sanitize_text_field(wp_unslash($_POST['order_key'])) : '';
+        return $order_key !== '' && hash_equals($order->get_order_key(), $order_key);
     }
 
     /**
